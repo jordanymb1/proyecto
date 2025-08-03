@@ -1,0 +1,743 @@
+/* ===== VARIABLES DE TEMA ===== */
+
+:root {
+  /* Tema claro (por defecto) */
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+
+  --green-50: #ecfdf5;
+  --green-100: #d1fae5;
+  --green-200: #a7f3d0;
+  --green-300: #6ee7b7;
+  --green-400: #34d399;
+  --green-500: #10b981;
+  --green-600: #059669;
+  --green-700: #047857;
+  --green-800: #065f46;
+  --green-900: #064e3b;
+
+  --yellow-50: #fffbeb;
+  --yellow-100: #fef3c7;
+  --yellow-200: #fde68a;
+  --yellow-300: #fcd34d;
+  --yellow-400: #fbbf24;
+  --yellow-500: #f59e0b;
+  --yellow-600: #d97706;
+  --yellow-700: #b45309;
+  --yellow-800: #92400e;
+  --yellow-900: #78350f;
+
+  /* Colores de fondo y texto para tema claro */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-tertiary: #6b7280;
+  --border-color: #e5e7eb;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --overlay-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Tema oscuro */
+.dark-theme {
+  --primary-50: #1e3a8a;
+  --primary-100: #1e40af;
+  --primary-200: #1d4ed8;
+  --primary-300: #2563eb;
+  --primary-400: #3b82f6;
+  --primary-500: #60a5fa;
+  --primary-600: #93c5fd;
+  --primary-700: #bfdbfe;
+  --primary-800: #dbeafe;
+  --primary-900: #eff6ff;
+
+  --gray-50: #111827;
+  --gray-100: #1f2937;
+  --gray-200: #374151;
+  --gray-300: #4b5563;
+  --gray-400: #6b7280;
+  --gray-500: #9ca3af;
+  --gray-600: #d1d5db;
+  --gray-700: #e5e7eb;
+  --gray-800: #f3f4f6;
+  --gray-900: #f9fafb;
+
+  /* Colores de fondo y texto para tema oscuro */
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-tertiary: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #e5e7eb;
+  --text-tertiary: #9ca3af;
+  --border-color: #374151;
+  --shadow-color: rgba(0, 0, 0, 0.25);
+  --overlay-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Transiciones suaves para cambio de tema */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Aplicar colores de tema a elementos base */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Cartas y contenedores */
+.card,
+.modal-content,
+.dashboard-card {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+  box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.card-header,
+.modal-header {
+  background-color: var(--bg-secondary);
+  border-bottom-color: var(--border-color);
+}
+
+/* Formularios */
+.form-control,
+.form-select,
+input,
+textarea,
+select {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Botones */
+.btn-secondary {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--gray-400);
+}
+
+/* Texto */
+.text-muted {
+  color: var(--text-tertiary) !important;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+/* Alerts */
+.alert {
+  border-color: var(--border-color);
+}
+
+.alert-warning {
+  background-color: var(--yellow-50);
+  border-color: var(--yellow-200);
+  color: var(--yellow-800);
+}
+
+.dark-theme .alert-warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: var(--yellow-700);
+  color: var(--yellow-200);
+}
+
+.alert-danger {
+  background-color: var(--red-50);
+  border-color: var(--red-200);
+  color: var(--red-800);
+}
+
+.dark-theme .alert-danger {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--red-700);
+  color: var(--red-200);
+}
+
+.alert-success {
+  background-color: var(--green-50);
+  border-color: var(--green-200);
+  color: var(--green-800);
+}
+
+.dark-theme .alert-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: var(--green-700);
+  color: var(--green-200);
+}
+
+/* Overlays */
+.modal-overlay {
+  background-color: var(--overlay-color);
+}
+
+/* Navegación */
+.navbar,
+.nav {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.navbar-brand,
+.nav-link {
+  color: var(--text-primary) !important;
+}
+
+.nav-link:hover {
+  color: var(--primary-500) !important;
+}
+
+/* Tablas */
+.table {
+  color: var(--text-primary);
+}
+
+.table th {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.table td {
+  border-color: var(--border-color);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--bg-secondary);
+}
+
+/* Dashboard específico */
+.dashboard-layout {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dashboard-header {
+  background-color: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+.dashboard-section {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+/* Menú hamburguesa */
+.hamburger-btn {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.hamburger-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.menu-dropdown {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+  box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.menu-item {
+  color: var(--text-primary);
+}
+
+.menu-item:hover {
+  background-color: var(--bg-secondary);
+  color: var(--primary-500);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  border-color: var(--gray-200);
+  border-top-color: var(--primary-500);
+}
+
+/* Scrollbars para tema oscuro */
+.dark-theme ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark-theme ::-webkit-scrollbar-track {
+  background: var(--gray-200);
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+  background: var(--gray-500);
+  border-radius: 4px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+/* Media queries para preferencias del sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-theme) {
+    --primary-50: #1e3a8a;
+    --primary-100: #1e40af;
+    --primary-200: #1d4ed8;
+    --primary-300: #2563eb;
+    --primary-400: #3b82f6;
+    --primary-500: #60a5fa;
+    --primary-600: #93c5fd;
+    --primary-700: #bfdbfe;
+    --primary-800: #dbeafe;
+    --primary-900: #eff6ff;
+
+    --gray-50: #111827;
+    --gray-100: #1f2937;
+    --gray-200: #374151;
+    --gray-300: #4b5563;
+    --gray-400: #6b7280;
+    --gray-500: #9ca3af;
+    --gray-600: #d1d5db;
+    --gray-700: #e5e7eb;
+    --gray-800: #f3f4f6;
+    --gray-900: #f9fafb;
+
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #374151;
+    --text-primary: #f9fafb;
+    --text-secondary: #e5e7eb;
+    --text-tertiary: #9ca3af;
+    --border-color: #374151;
+    --shadow-color: rgba(0, 0, 0, 0.25);
+    --overlay-color: rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* ===== MEJORAS ESPECÍFICAS PARA TEMA OSCURO ===== */
+
+/* Variables adicionales para tema oscuro */
+.dark-theme {
+  /* Variables específicas para compatibilidad con CSS existente */
+  --gray-50: #1e293b;
+  --gray-100: #334155;
+  --gray-200: #475569;
+  --gray-300: #64748b;
+  --gray-400: #94a3b8;
+  --gray-500: #cbd5e1;
+  --gray-600: #e2e8f0;
+  --gray-700: #f1f5f9;
+  --gray-800: #f8fafc;
+  --gray-900: #ffffff;
+
+  /* Primary colors adaptados para mejor contraste */
+  --primary-25: rgba(59, 130, 246, 0.05);
+  --primary-50: rgba(59, 130, 246, 0.1);
+  --primary-100: rgba(59, 130, 246, 0.15);
+  --primary-200: rgba(59, 130, 246, 0.25);
+  --primary-300: rgba(59, 130, 246, 0.4);
+
+  /* Red colors adaptados */
+  --red-50: rgba(239, 68, 68, 0.1);
+  --red-200: rgba(239, 68, 68, 0.3);
+
+  /* Green colors adaptados */
+  --green-50: rgba(16, 185, 129, 0.1);
+  --green-200: rgba(16, 185, 129, 0.3);
+
+  /* Shadow color actualizado */
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --overlay-color: rgba(0, 0, 0, 0.8);
+  --border-color: #334155;
+}
+
+/* Home específico para tema oscuro */
+.dark-theme .home-container {
+  background: var(--gradient-primary);
+}
+
+.dark-theme .home-navbar {
+  background: rgba(15, 23, 42, 0.1);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+}
+
+.dark-theme .home-navbar.scrolled {
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+.dark-theme .home-navbar.scrolled .home-logo {
+  color: var(--text-primary);
+}
+
+.dark-theme .home-navbar.scrolled .home-nav-link {
+  color: var(--text-secondary);
+}
+
+.dark-theme .home-navbar.scrolled .home-nav-link:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.dark-theme .feature-card {
+  background: rgba(30, 41, 59, 0.1);
+  border: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.dark-theme .feature-card:hover {
+  border-color: rgba(51, 65, 85, 0.6);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dark-theme .home-stats {
+  background: rgba(30, 41, 59, 0.1);
+  border: 1px solid rgba(51, 65, 85, 0.2);
+}
+
+/* Modal específico para tema oscuro */
+.dark-theme .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.dark-theme .modal {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.dark-theme .modal-header {
+  border-bottom-color: var(--border-color);
+}
+
+.dark-theme .modal-footer {
+  border-top-color: var(--border-color);
+}
+
+/* Inputs específicos para tema oscuro */
+.dark-theme input,
+.dark-theme textarea,
+.dark-theme select {
+  background-color: var(--surface-secondary);
+  border-color: var(--border-secondary);
+  color: var(--text-primary);
+}
+
+.dark-theme input::placeholder,
+.dark-theme textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.dark-theme input:focus,
+.dark-theme textarea:focus,
+.dark-theme select:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  background-color: var(--surface-tertiary);
+}
+
+/* Botones específicos para tema oscuro */
+.dark-theme .btn-secondary {
+  background-color: var(--surface-secondary);
+  border-color: var(--border-secondary);
+  color: var(--text-primary);
+}
+
+.dark-theme .btn-secondary:hover {
+  background-color: var(--surface-tertiary);
+  border-color: var(--border-tertiary);
+}
+
+/* Password input específico */
+.dark-theme .password-input {
+  background-color: var(--surface-secondary);
+  border-color: var(--border-secondary);
+  color: var(--text-primary);
+}
+
+.dark-theme .password-input:focus {
+  background-color: var(--surface-tertiary);
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.dark-theme .password-toggle {
+  color: var(--text-tertiary);
+}
+
+.dark-theme .password-toggle:hover {
+  color: var(--text-secondary);
+  background-color: var(--surface-hover);
+}
+
+/* Password requirements para tema oscuro */
+.dark-theme .password-requirements {
+  background-color: var(--surface-primary);
+  border-color: var(--border-primary);
+}
+
+.dark-theme .requirements-title {
+  color: var(--text-primary);
+}
+
+/* Theme selector específico */
+.dark-theme .theme-card {
+  background-color: var(--surface-primary);
+  border-color: var(--border-primary);
+}
+
+.dark-theme .theme-card:hover {
+  border-color: var(--border-secondary);
+  background-color: var(--surface-secondary);
+}
+
+.dark-theme .theme-option input[type="radio"]:checked + .theme-card {
+  background-color: var(--primary-50);
+  border-color: var(--primary-500);
+}
+
+.dark-theme .theme-card span {
+  color: var(--text-primary);
+}
+
+/* Section toggles para tema oscuro */
+.dark-theme .section-item {
+  background-color: var(--surface-primary);
+}
+
+.dark-theme .section-item:hover {
+  background-color: var(--surface-secondary);
+}
+
+.dark-theme .section-toggle {
+  background-color: var(--surface-primary);
+  border-color: var(--border-primary);
+}
+
+.dark-theme .section-toggle:hover {
+  border-color: var(--border-secondary);
+  background-color: var(--surface-secondary);
+}
+
+.dark-theme .section-label {
+  color: var(--text-primary);
+}
+
+.dark-theme .toggle-slider {
+  background-color: var(--surface-tertiary);
+}
+
+.dark-theme .notification-toggle {
+  background-color: var(--surface-primary);
+  border-color: var(--border-primary);
+}
+
+.dark-theme .notification-toggle:hover {
+  border-color: var(--border-secondary);
+  background-color: var(--surface-secondary);
+}
+
+.dark-theme .notification-toggle span {
+  color: var(--text-primary);
+}
+
+/* Config section específico */
+.dark-theme .config-section {
+  border-bottom-color: var(--border-primary);
+}
+
+.dark-theme .config-section h3 {
+  color: var(--text-primary);
+}
+
+.dark-theme .config-description {
+  color: var(--text-secondary);
+}
+
+/* Error y success messages */
+.dark-theme .error-message {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--state-error);
+}
+
+.dark-theme .success-message {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--state-success);
+}
+
+.dark-theme .form-text {
+  color: var(--text-tertiary);
+}
+
+/* Scrollbar mejorada para tema oscuro */
+.dark-theme ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark-theme ::-webkit-scrollbar-track {
+  background: var(--surface-primary);
+  border-radius: 4px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+  background: var(--surface-tertiary);
+  border-radius: 4px;
+  border: 1px solid var(--border-primary);
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-active);
+}
+
+/* Animaciones preservadas para tema oscuro */
+.dark-theme .config-section,
+.dark-theme .password-form {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Asegurar que las transiciones funcionen suavemente */
+.dark-theme * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== CORRECCIONES ADICIONALES PARA CONTRASTE ===== */
+
+/* Texto general */
+.dark-theme {
+  color: var(--text-primary);
+}
+
+/* Encabezados */
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4,
+.dark-theme h5,
+.dark-theme h6 {
+  color: var(--text-primary);
+}
+
+/* Párrafos y texto en general */
+.dark-theme p,
+.dark-theme span,
+.dark-theme div {
+  color: var(--text-primary);
+}
+
+/* Labels específicos */
+.dark-theme label {
+  color: var(--text-primary);
+}
+
+/* Placeholders */
+.dark-theme input::placeholder,
+.dark-theme textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Enlaces */
+.dark-theme a {
+  color: var(--primary-400);
+}
+
+.dark-theme a:hover {
+  color: var(--primary-300);
+}
+
+/* Elementos con texto que pueden perderse */
+.dark-theme .text-gray-500,
+.dark-theme .text-gray-600,
+.dark-theme .text-gray-700 {
+  color: var(--text-secondary) !important;
+}
+
+.dark-theme .text-gray-800,
+.dark-theme .text-gray-900 {
+  color: var(--text-primary) !important;
+}
+
+/* Cards y contenedores */
+.dark-theme .card,
+.dark-theme .container,
+.dark-theme .section {
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+/* Borders específicos */
+.dark-theme .border-gray-200,
+.dark-theme .border-gray-300 {
+  border-color: var(--border-primary) !important;
+}
+
+/* Backgrounds específicos */
+.dark-theme .bg-gray-50,
+.dark-theme .bg-gray-100 {
+  background-color: var(--surface-primary) !important;
+}
+
+.dark-theme .bg-gray-200 {
+  background-color: var(--surface-secondary) !important;
+}
+
+/* Fix para elementos que pueden volverse invisibles */
+.dark-theme *[style*="color: white"],
+.dark-theme *[style*="color: #fff"],
+.dark-theme *[style*="color: #ffffff"] {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme *[style*="background: white"],
+.dark-theme *[style*="background: #fff"],
+.dark-theme *[style*="background: #ffffff"] {
+  background: var(--surface-primary) !important;
+}

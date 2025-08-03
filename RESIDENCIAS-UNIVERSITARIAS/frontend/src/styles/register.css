@@ -1,0 +1,384 @@
+/* ===== REGISTER STYLES ===== */
+/* Variables y componentes se importan desde index.css */
+
+/* Contenedor principal del registro */
+.register-container {
+  min-height: 100vh;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efectos de fondo animados */
+.register-container::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  right: -25%;
+  width: 150%;
+  height: 150%;
+  background: 
+    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+  animation: floatReverse 25s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  50% { transform: translateX(-15px) rotate(-3deg); }
+}
+
+/* Wrapper del formulario */
+.register-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px; /* Aumentado de 480px */
+}
+
+/* Encabezado del registro */
+.register-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.register-logo {
+  margin-bottom: var(--space-6);
+}
+
+.register-logo h1 {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  color: white;
+  margin-bottom: var(--space-2);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.register-logo p {
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Tarjeta del formulario */
+.register-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-3xl);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  padding: var(--space-12); /* Aumentado de space-10 */
+  margin-bottom: var(--space-6);
+}
+
+.register-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--gray-900);
+  text-align: center;
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.025em;
+}
+
+.register-subtitle {
+  font-size: var(--text-base);
+  color: var(--gray-600);
+  text-align: center;
+  margin-bottom: var(--space-8);
+  font-weight: 500;
+}
+
+/* Formulario */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7); /* Aumentado de space-5 */
+}
+
+/* Grid layout para campos del formulario */
+.register-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .register-form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+.register-form .form-group {
+  margin-bottom: 0;
+}
+
+.register-form .form-label {
+  font-weight: 600;
+  color: var(--gray-700);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.register-form .form-input,
+.register-form .form-select {
+  padding: var(--space-5); /* Aumentado de space-4 */
+  font-size: var(--text-lg); /* Aumentado de text-base */
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-normal);
+  background: white;
+  min-height: 56px; /* Altura mínima */
+}
+
+.register-form .form-input:focus,
+.register-form .form-select:focus {
+  border-color: var(--primary-500);
+  box-shadow: 
+    0 0 0 4px rgba(99, 102, 241, 0.1),
+    0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.register-form .form-input::placeholder {
+  color: var(--gray-400);
+}
+
+/* Selector de rol */
+.register-form .form-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  padding-right: 40px;
+  appearance: none;
+}
+
+/* Botón de submit */
+.register-submit {
+  padding: var(--space-5) var(--space-8); /* Aumentado padding */
+  font-size: var(--text-xl); /* Aumentado de text-lg */
+  font-weight: 600;
+  border-radius: var(--radius-xl);
+  margin-top: var(--space-6); /* Aumentado de space-4 */
+  min-height: 64px; /* Aumentado de 56px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 
+    0 4px 14px 0 rgba(99, 102, 241, 0.3),
+    0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.register-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px 0 rgba(99, 102, 241, 0.4),
+    0 4px 6px 0 rgba(0, 0, 0, 0.1);
+}
+
+.register-submit:active {
+  transform: translateY(0);
+}
+
+.register-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Divisor */
+.register-divider {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--gray-200);
+  text-align: center;
+}
+
+.register-divider p {
+  color: var(--gray-600);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.register-login-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  background: transparent;
+  border: 2px solid var(--primary-200);
+  border-radius: var(--radius-xl);
+  color: var(--primary-600);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+}
+
+.register-login-link:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-300);
+  transform: translateY(-1px);
+}
+
+/* Footer */
+.register-footer {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Alertas en registro */
+.register-alert {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.register-alert.alert-error {
+  background: var(--error-light);
+  color: var(--error);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.register-alert.alert-success {
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Indicador de fortaleza de contraseña */
+.password-strength {
+  margin-top: var(--space-2);
+  height: 3px;
+  background: var(--gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.password-strength-bar {
+  height: 100%;
+  transition: all var(--transition-normal);
+  border-radius: var(--radius-full);
+}
+
+.password-strength-weak { 
+  width: 25%; 
+  background: var(--error); 
+}
+
+.password-strength-medium { 
+  width: 50%; 
+  background: var(--warning); 
+}
+
+.password-strength-strong { 
+  width: 75%; 
+  background: var(--success); 
+}
+
+.password-strength-very-strong { 
+  width: 100%; 
+  background: var(--success); 
+}
+
+/* Términos y condiciones */
+.register-terms {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.register-terms a {
+  color: var(--primary-600);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-terms a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .register-container {
+    padding: var(--space-2);
+  }
+  
+  .register-card {
+    padding: var(--space-6);
+  }
+  
+  .register-logo h1 {
+    font-size: var(--text-3xl);
+  }
+  
+  .register-logo p {
+    font-size: var(--text-base);
+  }
+  
+  .register-title {
+    font-size: var(--text-xl);
+  }
+  
+  .register-form {
+    gap: var(--space-4);
+  }
+}
+
+/* Animaciones de entrada */
+.register-wrapper {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-card {
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

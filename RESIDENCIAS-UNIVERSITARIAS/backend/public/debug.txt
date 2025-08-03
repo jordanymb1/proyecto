@@ -1,0 +1,36 @@
+=== INICIO updateComplete ===
+Datos recibidos: Array
+(
+    [nombre] => Vicente Santana
+    [email] => vicente@example.com
+    [photo] => Illuminate\Http\UploadedFile Object
+        (
+            [originalName:Symfony\Component\HttpFoundation\File\UploadedFile:private] => funciones-de-un-administrador-scaled.jpg
+            [mimeType:Symfony\Component\HttpFoundation\File\UploadedFile:private] => image/jpeg
+            [error:Symfony\Component\HttpFoundation\File\UploadedFile:private] => 0
+            [originalPath:Symfony\Component\HttpFoundation\File\UploadedFile:private] => funciones-de-un-administrador-scaled.jpg
+            [test:Symfony\Component\HttpFoundation\File\UploadedFile:private] => 
+            [hashName:protected] => 
+            [pathName:SplFileInfo:private] => C:\Users\PC\AppData\Local\Temp\php6EC1.tmp
+            [fileName:SplFileInfo:private] => php6EC1.tmp
+        )
+
+)
+
+Archivos recibidos: Array
+(
+    [photo] => Illuminate\Http\UploadedFile Object
+        (
+            [originalName:Symfony\Component\HttpFoundation\File\UploadedFile:private] => funciones-de-un-administrador-scaled.jpg
+            [mimeType:Symfony\Component\HttpFoundation\File\UploadedFile:private] => image/jpeg
+            [error:Symfony\Component\HttpFoundation\File\UploadedFile:private] => 0
+            [originalPath:Symfony\Component\HttpFoundation\File\UploadedFile:private] => funciones-de-un-administrador-scaled.jpg
+            [test:Symfony\Component\HttpFoundation\File\UploadedFile:private] => 
+            [hashName:protected] => 
+            [pathName:SplFileInfo:private] => C:\Users\PC\AppData\Local\Temp\php6EC1.tmp
+            [fileName:SplFileInfo:private] => php6EC1.tmp
+        )
+
+)
+
+HasFile photo: SI
